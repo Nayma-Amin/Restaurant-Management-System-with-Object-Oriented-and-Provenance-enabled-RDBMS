@@ -1,0 +1,48 @@
+CREATE SEQUENCE audit_seq START WITH 1 INCREMENT BY 1;
+
+CREATE TABLE Audit_Menu_Items (
+  audit_id        NUMBER PRIMARY KEY,
+  item_id         VARCHAR2(20),
+  old_price       NUMBER,
+  new_price       NUMBER,
+  operation_type  VARCHAR2(10),
+  changed_at      DATE,
+  changed_by      VARCHAR2(128),
+  reason          VARCHAR2(4000)
+);
+
+CREATE TABLE Audit_Orders (
+  audit_id        NUMBER PRIMARY KEY,
+  order_id        VARCHAR2(20),
+  old_status      VARCHAR2(20),
+  new_status      VARCHAR2(20),
+  operation_type  VARCHAR2(10),
+  changed_at      DATE,
+  changed_by      VARCHAR2(128),
+  reason          VARCHAR2(4000)
+);
+
+CREATE TABLE Audit_Bills (
+  audit_id        NUMBER PRIMARY KEY,
+  bill_id         VARCHAR2(20),
+  old_total       NUMBER,
+  new_total       NUMBER,
+  old_discount    NUMBER,
+  new_discount    NUMBER,
+  old_final       NUMBER,
+  new_final       NUMBER,
+  operation_type  VARCHAR2(10),
+  changed_at      DATE,
+  changed_by      VARCHAR2(128),
+  reason          VARCHAR2(4000)
+);
+
+CREATE TABLE Audit_Generic (
+  audit_id        NUMBER PRIMARY KEY,
+  table_name      VARCHAR2(30),
+  row_key         VARCHAR2(200),
+  operation_type  VARCHAR2(10),
+  changed_at      DATE,
+  changed_by      VARCHAR2(128),
+  details         VARCHAR2(4000)
+);
